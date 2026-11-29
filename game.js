@@ -5,6 +5,28 @@ const gaps=[["bibliotheek","biblio…","theek",["theek","teek","thek","tiek"]],[
 const sentences=[["Om te weten welke straat we moeten nemen, bekijken we de","plattegrond",["plattegrond","menukaart","kalender","boekenlegger"]],["In het gebouw waar je boeken kunt lenen, werkt de medewerker van de","bibliotheek",["bibliotheek","brandweer","bakkerij","bioscoop"]],["De kat liep over de smalle rand. Om niet te vallen, bewoog hij heel","voorzichtig",["voorzichtig","slordig","luidruchtig","haastig"]],["De arts meet met een thermometer mijn","temperatuur",["temperatuur","schoenmaat","leeftijd","gewicht"]],["Iedereen had het feest geheimgehouden. Voor de jarige was het een grote","verrassing",["verrassing","vergissing","voorspelling","verplichting"]],["De spelers trainden wekenlang om goed voorbereid te zijn op de","wedstrijd",["wedstrijd","vakantie","receptie","tentoonstelling"]],["Op het kaartje staat waar en wanneer het feest is. Het is een","uitnodiging",["uitnodiging","waarschuwing","handleiding","prijskaartje"]],["Hij wilde weten wat er achter de gesloten deur lag. Hij was erg","nieuwsgierig",["nieuwsgierig","tevreden","slaperig","verlegen"]],["Zij maakt voor haar werk foto’s van mensen en landschappen. Zij is","fotograaf",["fotograaf","architect","schrijver","muzikant"]],["Niemand hielp haar bij het maken van het werkstuk. Ze werkte helemaal","zelfstandig",["zelfstandig","gezamenlijk","tegelijkertijd","onderweg"]],["Een doos vol schelpen, allemaal op het strand gevonden, vormt haar","verzameling",["verzameling","vertaling","verdeling","verhuizing"]],["Toen de rookmelder afging, verlieten we het gebouw","onmiddellijk",["onmiddellijk","gisteren","regelmatig","zelden"]]];
 const animals=['🐰','🐱','🐹','🐶','🦊','🐼'];
 let saved={};try{saved=JSON.parse(localStorage.getItem('woordentuin-v1')||'{}')||{}}catch{}
+const readingDefaults={font:'Verdana',size:100,spacing:1.7};
+let reading={...readingDefaults};
+try{
+ const stored=JSON.parse(localStorage.getItem('woordentuin-reading-v1')||'{}')||{};
+ if(['Verdana','Arial'].includes(stored.font))reading.font=stored.font;
+ if([100,115,130,150].includes(stored.size))reading.size=stored.size;
+ if([1.5,1.7,2,2.3].includes(stored.spacing))reading.spacing=stored.spacing;
+}catch{}
+function applyReading(save=false){
+ const root=document.documentElement;
+ root.style.setProperty('--reading-font',reading.font+',Arial,sans-serif');
+ root.style.setProperty('--reading-scale',String(reading.size/100));
+ root.style.setProperty('--reading-leading',String(reading.spacing));
+ root.dataset.largeText=String(reading.size>=130);
+ $('readingFont').value=reading.font;$('readingSize').value=String(reading.size);$('readingSpacing').value=String(reading.spacing);
+ if(save){try{localStorage.setItem('woordentuin-reading-v1',JSON.stringify(reading));$('readingStatus').textContent='Opgeslagen op dit apparaat.'}catch{$('readingStatus').textContent='Je kunt deze instellingen gebruiken, maar deze browser kan ze niet bewaren.'}}
+}
+$('readingFont').onchange=()=>{reading.font=$('readingFont').value;applyReading(true)};
+$('readingSize').onchange=()=>{reading.size=Number($('readingSize').value);applyReading(true)};
+$('readingSpacing').onchange=()=>{reading.spacing=Number($('readingSpacing').value);applyReading(true)};
+$('resetReading').onclick=()=>{reading={...readingDefaults};applyReading(true)};
+applyReading();
 let custom=Array.isArray(saved.words)?saved.words.filter(w=>typeof w==='string'&&/^[a-zà-ÿ-]{2,20}$/i.test(w)):[];
 if(custom.length<4)custom=[];
 let residents=saved.houseVersion===2&&Array.isArray(saved.residents)?[...new Set(saved.residents.filter(a=>animals.includes(a)))].slice(0,6):[];
