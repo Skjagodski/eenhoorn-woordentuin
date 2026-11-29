@@ -10,4 +10,4 @@ Dit is een eerste oefenspel, geen bewezen dyslexiebehandeling. Bespreek geschikt
 
 ## GitHub
 
-Bewaar deze drie bestanden samen in een repository. Het spel werkt lokaal. Eventuele GitHub Pages-publicatie kan later apart worden ingesteld.
+Spelen via https://skjagodski.github.io/eenhoorn-woordentuin/ . De publicatie staat los van de hoofdwebsite. Het spel verzoekt zoekmachines om niet te indexeren, maar is publiek bereikbaar. De bestanden werken ook lokaal wanneer ze samen worden bewaard.
