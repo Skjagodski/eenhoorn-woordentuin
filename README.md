@@ -11,3 +11,7 @@ Dit is een eerste oefenspel, geen bewezen dyslexiebehandeling. Bespreek geschikt
 ## GitHub
 
 Spelen via https://skjagodski.github.io/eenhoorn-woordentuin/ . De publicatie staat los van de hoofdwebsite. Het spel verzoekt zoekmachines om niet te indexeren, maar is publiek bereikbaar. De bestanden werken ook lokaal wanneer ze samen worden bewaard.
+
+## Leesinstellingen
+
+Onder **Zo lees ik fijn** kiest de speler Verdana of Arial, vier groottes voor oefentekst en vier regelafstanden. Een voorbeeld verandert direct mee. De voorkeuren blijven apart van de spelvoortgang lokaal bewaard; de standaardinstellingen zijn met één knop te herstellen.
